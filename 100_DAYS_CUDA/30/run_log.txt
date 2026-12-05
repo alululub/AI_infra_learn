@@ -1,0 +1,25 @@
+GPU: NVIDIA GeForce RTX 3060 Laptop GPU
+
+B=1, T=2, H=1, D=5, R=4, offset=0
+  PASS  angle_fp32 max_abs(Q/K)=3.16e-08/3.16e-08  full_fp64 max_abs(Q/K)=3.16e-08/3.16e-08
+  rope_naive: 2.22 us, 0.07 GB/s effective
+
+B=2, T=17, H=3, D=7, R=4, offset=3
+  PASS  angle_fp32 max_abs(Q/K)=1.74e-07/1.96e-07  full_fp64 max_abs(Q/K)=1.75e-07/1.94e-07
+  rope_naive: 2.38 us, 4.80 GB/s effective
+
+B=2, T=1, H=5, D=32, R=32, offset=4096
+  PASS  angle_fp32 max_abs(Q/K)=2.49e-07/2.06e-07  full_fp64 max_abs(Q/K)=7.36e-05/8.68e-05
+  rope_naive: 2.28 us, 2.25 GB/s effective
+
+B=1, T=257, H=8, D=64, R=64, offset=0
+  PASS  angle_fp32 max_abs(Q/K)=3.55e-07/3.33e-07  full_fp64 max_abs(Q/K)=2.28e-05/2.24e-05
+  rope_naive: 4.29 us, 491.28 GB/s effective
+
+B=2, T=512, H=16, D=64, R=32, offset=7
+  PASS  angle_fp32 max_abs(Q/K)=4.10e-07/3.82e-07  full_fp64 max_abs(Q/K)=5.44e-05/5.27e-05
+  rope_naive: 58.18 us, 288.35 GB/s effective
+
+B=1, T=1024, H=32, D=128, R=128, offset=0
+  PASS  angle_fp32 max_abs(Q/K)=5.12e-07/5.34e-07  full_fp64 max_abs(Q/K)=1.84e-04/1.91e-04
+  rope_naive: 252.59 us, 265.68 GB/s effective
