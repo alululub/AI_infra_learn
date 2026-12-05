@@ -1,0 +1,57 @@
+GPU: NVIDIA GeForce RTX 3060 Laptop GPU
+
+B=1, T=2, H=1, D=5, R=4, position_offset=0, element_offset=0
+  table-build: 1.80 us, table_bytes=32
+  naive-oop PASS  angle_fp32 max_abs(Q/K)=3.16e-08/3.16e-08  full_fp64 max_abs(Q/K)=3.16e-08/3.16e-08  3.83 us
+  inplace-scalar PASS  angle_fp32 max_abs(Q/K)=3.16e-08/3.16e-08  full_fp64 max_abs(Q/K)=3.16e-08/3.16e-08  3.89 us
+  inplace-float2 skipped (row or base alignment)
+  cached-scalar PASS  angle_fp32 max_abs(Q/K)=3.16e-08/3.16e-08  full_fp64 max_abs(Q/K)=3.16e-08/3.16e-08  3.62 us
+  cached apply speedup: 1.06x, build + one apply estimate: 5.42 us
+
+B=2, T=17, H=3, D=7, R=4, position_offset=3, element_offset=0
+  table-build: 1.81 us, table_bytes=272
+  naive-oop PASS  angle_fp32 max_abs(Q/K)=1.74e-07/1.96e-07  full_fp64 max_abs(Q/K)=1.75e-07/1.94e-07  4.10 us
+  inplace-scalar PASS  angle_fp32 max_abs(Q/K)=1.74e-07/1.96e-07  full_fp64 max_abs(Q/K)=1.75e-07/1.94e-07  3.94 us
+  inplace-float2 skipped (row or base alignment)
+  cached-scalar PASS  angle_fp32 max_abs(Q/K)=1.74e-07/1.96e-07  full_fp64 max_abs(Q/K)=1.75e-07/1.94e-07  3.71 us
+  cached apply speedup: 1.11x, build + one apply estimate: 5.51 us
+
+B=1, T=19, H=2, D=8, R=6, position_offset=2, element_offset=1
+  table-build: 1.83 us, table_bytes=456
+  naive-oop PASS  angle_fp32 max_abs(Q/K)=2.18e-07/2.49e-07  full_fp64 max_abs(Q/K)=2.16e-07/2.50e-07  3.92 us
+  inplace-scalar PASS  angle_fp32 max_abs(Q/K)=2.18e-07/2.49e-07  full_fp64 max_abs(Q/K)=2.16e-07/2.50e-07  3.88 us
+  inplace-float2 skipped (row or base alignment)
+  cached-scalar PASS  angle_fp32 max_abs(Q/K)=2.18e-07/2.49e-07  full_fp64 max_abs(Q/K)=2.16e-07/2.50e-07  3.91 us
+  cached apply speedup: 1.00x, build + one apply estimate: 5.75 us
+
+B=2, T=1, H=5, D=32, R=32, position_offset=4096, element_offset=0
+  table-build: 1.80 us, table_bytes=128
+  naive-oop PASS  angle_fp32 max_abs(Q/K)=1.96e-07/1.59e-07  full_fp64 max_abs(Q/K)=6.04e-05/5.32e-05  4.14 us
+  inplace-scalar PASS  angle_fp32 max_abs(Q/K)=1.96e-07/1.59e-07  full_fp64 max_abs(Q/K)=6.04e-05/5.32e-05  3.88 us
+  inplace-float2 PASS  angle_fp32 max_abs(Q/K)=1.96e-07/1.59e-07  full_fp64 max_abs(Q/K)=6.04e-05/5.32e-05  4.06 us
+  cached-float2 PASS  angle_fp32 max_abs(Q/K)=1.96e-07/1.59e-07  full_fp64 max_abs(Q/K)=6.04e-05/5.32e-05  3.66 us
+  cached apply speedup: 1.13x, build + one apply estimate: 5.46 us
+
+B=1, T=257, H=8, D=64, R=64, position_offset=0, element_offset=0
+  table-build: 1.95 us, table_bytes=65792
+  naive-oop PASS  angle_fp32 max_abs(Q/K)=4.40e-07/3.88e-07  full_fp64 max_abs(Q/K)=2.46e-05/3.50e-05  6.79 us
+  inplace-scalar PASS  angle_fp32 max_abs(Q/K)=4.40e-07/3.88e-07  full_fp64 max_abs(Q/K)=2.46e-05/3.50e-05  6.07 us
+  inplace-float2 PASS  angle_fp32 max_abs(Q/K)=4.40e-07/3.88e-07  full_fp64 max_abs(Q/K)=2.46e-05/3.50e-05  5.85 us
+  cached-float2 PASS  angle_fp32 max_abs(Q/K)=4.40e-07/3.88e-07  full_fp64 max_abs(Q/K)=2.46e-05/3.50e-05  5.59 us
+  cached apply speedup: 1.21x, build + one apply estimate: 7.54 us
+
+B=2, T=512, H=16, D=64, R=32, position_offset=7, element_offset=0
+  table-build: 1.92 us, table_bytes=65536
+  naive-oop PASS  angle_fp32 max_abs(Q/K)=3.68e-07/4.87e-07  full_fp64 max_abs(Q/K)=5.87e-05/5.97e-05  70.52 us
+  inplace-scalar PASS  angle_fp32 max_abs(Q/K)=3.68e-07/4.87e-07  full_fp64 max_abs(Q/K)=5.87e-05/5.97e-05  36.59 us
+  inplace-float2 PASS  angle_fp32 max_abs(Q/K)=3.68e-07/4.87e-07  full_fp64 max_abs(Q/K)=5.87e-05/5.97e-05  30.70 us
+  cached-float2 PASS  angle_fp32 max_abs(Q/K)=3.68e-07/4.87e-07  full_fp64 max_abs(Q/K)=5.87e-05/5.97e-05  31.17 us
+  cached apply speedup: 2.26x, build + one apply estimate: 33.09 us
+
+B=1, T=1024, H=32, D=128, R=128, position_offset=0, element_offset=0
+  table-build: 2.80 us, table_bytes=524288
+  naive-oop PASS  angle_fp32 max_abs(Q/K)=5.07e-07/4.81e-07  full_fp64 max_abs(Q/K)=1.85e-04/1.92e-04  273.67 us
+  inplace-scalar PASS  angle_fp32 max_abs(Q/K)=5.07e-07/4.81e-07  full_fp64 max_abs(Q/K)=1.85e-04/1.92e-04  247.81 us
+  inplace-float2 PASS  angle_fp32 max_abs(Q/K)=5.07e-07/4.81e-07  full_fp64 max_abs(Q/K)=1.85e-04/1.92e-04  257.94 us
+  cached-float2 PASS  angle_fp32 max_abs(Q/K)=5.07e-07/4.81e-07  full_fp64 max_abs(Q/K)=1.85e-04/1.92e-04  247.66 us
+  cached apply speedup: 1.10x, build + one apply estimate: 250.46 us
