@@ -1,0 +1,36 @@
+GPU: NVIDIA GeForce RTX 3060 Laptop GPU
+
+finite edges  N=30
+  silu-expf PASS impl_max_abs=3.81e-07  2.18 us, 0.11 GB/s effective
+  silu-exp-intrinsic PASS impl_max_abs=3.81e-07  2.09 us, 0.11 GB/s effective
+  gelu-erf PASS impl_max_abs=1.54e-07  1.70 us, 0.14 GB/s effective
+  gelu-tanh PASS impl_max_abs=1.51e-07 approx_max_abs=1.53e-04 approx_at_x=1.0000 gpu_vs_exact_max_abs=1.53e-04  1.73 us, 0.14 GB/s effective
+  fast-gelu PASS impl_max_abs=1.51e-07 approx_max_abs=1.53e-04 approx_at_x=1.0000 gpu_vs_exact_max_abs=1.53e-04  2.10 us, 0.11 GB/s effective
+
+grid [-12, 12]  N=240001
+  silu-expf PASS impl_max_abs=1.15e-06  4.06 us, 472.89 GB/s effective
+  silu-exp-intrinsic PASS impl_max_abs=1.15e-06  4.07 us, 472.29 GB/s effective
+  gelu-erf PASS impl_max_abs=4.48e-07  4.28 us, 448.57 GB/s effective
+  gelu-tanh PASS impl_max_abs=4.32e-07 approx_max_abs=4.73e-04 approx_at_x=2.6989 gpu_vs_exact_max_abs=4.73e-04  4.49 us, 427.60 GB/s effective
+  fast-gelu PASS impl_max_abs=5.15e-07 approx_max_abs=4.73e-04 approx_at_x=2.6989 gpu_vs_exact_max_abs=4.73e-04  4.34 us, 442.22 GB/s effective
+
+gaussian  N=4096
+  silu-expf PASS impl_max_abs=2.17e-07  1.74 us, 18.84 GB/s effective
+  silu-exp-intrinsic PASS impl_max_abs=2.17e-07  1.74 us, 18.82 GB/s effective
+  gelu-erf PASS impl_max_abs=1.99e-07  1.72 us, 19.01 GB/s effective
+  gelu-tanh PASS impl_max_abs=2.07e-07 approx_max_abs=4.73e-04 approx_at_x=2.7014 gpu_vs_exact_max_abs=4.73e-04  1.76 us, 18.61 GB/s effective
+  fast-gelu PASS impl_max_abs=2.32e-07 approx_max_abs=4.73e-04 approx_at_x=2.7014 gpu_vs_exact_max_abs=4.73e-04  1.74 us, 18.82 GB/s effective
+
+gaussian  N=262147
+  silu-expf PASS impl_max_abs=3.05e-07  4.26 us, 491.89 GB/s effective
+  silu-exp-intrinsic PASS impl_max_abs=3.05e-07  4.19 us, 500.13 GB/s effective
+  gelu-erf PASS impl_max_abs=3.12e-07  4.51 us, 464.93 GB/s effective
+  gelu-tanh PASS impl_max_abs=3.84e-07 approx_max_abs=4.73e-04 approx_at_x=-2.6987 gpu_vs_exact_max_abs=4.73e-04  4.52 us, 464.40 GB/s effective
+  fast-gelu PASS impl_max_abs=4.29e-07 approx_max_abs=4.73e-04 approx_at_x=-2.6987 gpu_vs_exact_max_abs=4.73e-04  4.35 us, 482.46 GB/s effective
+
+gaussian  N=4194304
+  silu-expf PASS impl_max_abs=3.79e-07  108.26 us, 309.94 GB/s effective
+  silu-exp-intrinsic PASS impl_max_abs=3.79e-07  115.53 us, 290.44 GB/s effective
+  gelu-erf PASS impl_max_abs=3.75e-07  120.73 us, 277.93 GB/s effective
+  gelu-tanh PASS impl_max_abs=4.00e-07 approx_max_abs=4.73e-04 approx_at_x=-2.6989 gpu_vs_exact_max_abs=4.73e-04  117.78 us, 284.90 GB/s effective
+  fast-gelu PASS impl_max_abs=4.83e-07 approx_max_abs=4.73e-04 approx_at_x=-2.6989 gpu_vs_exact_max_abs=4.73e-04  119.54 us, 280.69 GB/s effective
