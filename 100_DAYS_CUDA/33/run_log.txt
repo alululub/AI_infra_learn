@@ -1,0 +1,41 @@
+GPU: NVIDIA GeForce RTX 3060 Laptop GPU
+
+hand B=1, H=1, Q=4, K=4, query_start=0, key_start=0
+  split PASS max_abs=7.19e-08 max_row_error=7.45e-08 zero_rows=0  4.33 us
+  fused PASS max_abs=7.19e-08 max_row_error=7.45e-08 zero_rows=0  2.58 us
+  fused speedup: 1.68x
+
+width-one B=1, H=2, Q=2, K=1, query_start=0, key_start=0
+  split PASS max_abs=0.00e+00 max_row_error=0.00e+00 zero_rows=0  4.33 us
+  fused PASS max_abs=0.00e+00 max_row_error=0.00e+00 zero_rows=0  2.60 us
+  fused speedup: 1.67x
+
+empty-mix B=2, H=3, Q=4, K=7, query_start=0, key_start=2
+  split PASS max_abs=4.35e-08 max_row_error=5.96e-08 zero_rows=12  4.36 us
+  fused PASS max_abs=4.35e-08 max_row_error=5.96e-08 zero_rows=12  2.62 us
+  fused speedup: 1.66x
+
+rectangular B=2, H=4, Q=3, K=11, query_start=8, key_start=0
+  split PASS max_abs=2.94e-08 max_row_error=7.17e-08 zero_rows=0  4.40 us
+  fused PASS max_abs=2.94e-08 max_row_error=7.17e-08 zero_rows=0  2.67 us
+  fused speedup: 1.65x
+
+decode B=1, H=2, Q=1, K=4096, query_start=4095, key_start=0
+  split PASS max_abs=5.92e-10 max_row_error=7.26e-08 zero_rows=0  6.33 us
+  fused PASS max_abs=5.92e-10 max_row_error=7.26e-08 zero_rows=0  4.73 us
+  fused speedup: 1.34x
+
+tail B=1, H=4, Q=129, K=513, query_start=4, key_start=0
+  split PASS max_abs=6.58e-08 max_row_error=1.48e-07 zero_rows=0  17.22 us
+  fused PASS max_abs=6.58e-08 max_row_error=1.48e-07 zero_rows=0  8.75 us
+  fused speedup: 1.97x
+
+square B=1, H=8, Q=512, K=512, query_start=0, key_start=0
+  split PASS max_abs=6.75e-08 max_row_error=1.63e-07 zero_rows=0  112.31 us
+  fused PASS max_abs=6.75e-08 max_row_error=1.63e-07 zero_rows=0  64.83 us
+  fused speedup: 1.73x
+
+large B=1, H=8, Q=1024, K=1024, query_start=0, key_start=0
+  split PASS max_abs=6.18e-08 max_row_error=1.61e-07 zero_rows=0  418.06 us
+  fused PASS max_abs=6.18e-08 max_row_error=1.61e-07 zero_rows=0  173.26 us
+  fused speedup: 2.41x
